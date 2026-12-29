@@ -350,3 +350,12 @@ u{text-underline-offset:3px;text-decoration-thickness:2px}.bub .q.dai{font-size:
 .nhan-tuan{font:800 18px/1.3 var(--tt);color:light-dark(#1d4ed8,#8ab4ff)}.map .mo .st{outline:4px solid light-dark(#1d4ed8,#8ab4ff);outline-offset:3px}
 .chang .doc summary::before{content:"▸ ";color:var(--accent)}.chang .doc[open] summary::before{content:"▾ "}
 .beta{display:inline-block;margin-left:7px;padding:3px 7px;border-radius:999px;font:800 11px/1 var(--tt);letter-spacing:.02em;vertical-align:middle;background:light-dark(#ffedd5,#4a2e12);color:light-dark(#9a3412,#ffb989)}
+.am-bang{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px;margin:8px 0 16px}
+.am-bang button{display:grid;justify-items:center;gap:2px;min-height:66px;padding:8px 4px;border:1.5px solid light-dark(#cbd5e1,#465061);border-radius:14px;background:light-dark(#fff,#20252e);color:var(--ink);box-shadow:0 3px 0 light-dark(#e2e8f0,#0f1217)}
+.am-bang button:hover{border-color:#60a5fa}.am-bang b{font-size:22px;line-height:1.2}.am-bang span{font-size:15px}
+.am-bang b,.ky{font-weight:700;font-family:"Segoe UI","Noto Sans",Roboto,system-ui,sans-serif}
+.am-bang mark,.am-tu mark{background:none;padding:0;color:light-dark(#c2410c,#ffb989);text-decoration:underline;text-underline-offset:3px}
+.am-dau{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.am-dau p{flex:1 1 230px;font-size:18px}
+.am-mieng{display:flex;align-items:center;gap:6px}.am-mieng svg{width:112px;height:90px}
+.am-rung{padding:10px 16px;border-radius:999px;font-weight:800;background:light-dark(#e2e8f0,#39414e);color:var(--ink)}.am-rung.co{background:light-dark(#dcfce7,#1f3d2a)}
+.am-tu{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}.am-tu .say{max-width:none;justify-self:stretch}

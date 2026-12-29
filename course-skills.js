@@ -845,6 +845,196 @@ s:Could you get me some water?|Lấy giúp tôi ít nước được không?
 s:I should have told you.|Đáng lẽ tôi nên nói với bạn.
 `;
 
+// PHÁT ÂM TỪ CON SỐ 0. Giọng Mỹ. Mỗi dòng: ký hiệu|nhóm|khẩu hình (nguyên âm: nửa rộng,nửa cao của miệng; ">" là trượt sang) hoặc 1 rung cổ, 0 không rung|cách đọc|chữ thường gặp|từ mẫu, trong [ ] là chữ tạo ra âm đó.
+const AM_TEXT = `
+iː|don|46,8|Kéo hai khóe môi sang hai bên như đang cười, đọc dài chữ i.|ee, ea, e, ie|s[ee]=siː=nhìn thấy;t[ea]=tiː=trà;m[e]=miː=tôi;gr[ee]n=ɡriːn=màu xanh lá;p[ie]ce=piːs=miếng
+ɪ|don|38,13|Đọc ngắn và dứt, miệng thả lỏng, nằm giữa i và ê. Đừng kéo dài thành i.|i, y|s[i]t=sɪt=ngồi;sh[i]p=ʃɪp=con tàu;b[i]g=bɪɡ=to;m[i]lk=mɪlk=sữa;g[y]m=dʒɪm=phòng tập
+ɛ|don|38,19|Miệng mở vừa, giống e tiếng Việt nhưng ngắn. Có từ điển viết là /e/.|e, ea|b[e]d=bɛd=giường;t[e]n=tɛn=số mười;r[e]d=rɛd=màu đỏ;h[ea]d=hɛd=đầu;br[ea]d=brɛd=bánh mì
+æ|don|44,29|Há miệng rộng hơn âm /ɛ/, khóe môi kéo sang hai bên, nằm giữa e và a.|a|c[a]t=kæt=con mèo;b[a]g=bæɡ=cái túi;m[a]n=mæn=người đàn ông;h[a]t=hæt=cái mũ;[a]pple=ˈæpəl=quả táo
+ʌ|don|32,17|Miệng mở vừa, thả lỏng, đọc ngắn và dứt, gần giống â tiếng Việt.|u, o, ou|c[u]p=kʌp=cái cốc;b[u]s=bʌs=xe buýt;s[u]n=sʌn=mặt trời;l[o]ve=lʌv=yêu;y[ou]ng=jʌŋ=trẻ
+ɑː|don|33,36|Há miệng to như khi bác sĩ khám họng, đọc a dài. Giọng Mỹ đọc chữ o trong hot bằng âm này.|o, a|h[o]t=hɑːt=nóng;j[o]b=dʒɑːb=công việc;b[o]x=bɑːks=cái hộp;st[o]p=stɑːp=dừng lại;f[a]ther=ˈfɑːðər=bố
+ə|don|29,11|Âm nhẹ nhất: thả lỏng cả miệng, đọc như ơ rất ngắn. Chỉ có ở âm tiết không nhấn.|mọi chữ nguyên âm|[a]bout=əˈbaʊt=về, khoảng;sof[a]=ˈsoʊfə=ghế dài;b[a]nana=bəˈnænə=quả chuối;lem[o]n=ˈlɛmən=quả chanh;p[o]lice=pəˈliːs=cảnh sát
+ʊ|don|20,14|Môi hơi tròn và thả lỏng, đọc ngắn, nằm giữa u và ư.|oo, u, ou|b[oo]k=bʊk=quyển sách;g[oo]d=ɡʊd=tốt;f[oo]t=fʊt=bàn chân;p[u]t=pʊt=đặt;c[ou]ld=kʊd=có thể
+uː|don|13,10|Chu môi tròn và nhỏ, đưa ra trước, đọc dài chữ u.|oo, o, ue, ew|f[oo]d=fuːd=đồ ăn;t[oo]=tuː=cũng;d[o]=duː=làm;bl[ue]=bluː=màu xanh dương;n[ew]=nuː=mới
+ɔː|don|24,27|Môi tròn, mở rộng, đọc dài chữ o. Nhiều người Mỹ đọc âm này gần như /ɑː/, cả hai đều đúng.|a, aw, au, ough|l[aw]=lɔː=luật;s[aw]=sɔː=đã thấy;t[al]k=tɔːk=nói chuyện;b[ough]t=bɔːt=đã mua;d[augh]ter=ˈdɔːtər=con gái
+eɪ|doi|38,18>44,9|Đọc ê rồi trượt nhanh sang i. Đừng dừng lại ở ê.|a...e, ai, ay, ey|d[ay]=deɪ=ngày;n[a]me=neɪm=tên;r[ai]n=reɪn=mưa;th[ey]=ðeɪ=họ;gr[ea]t=ɡreɪt=tuyệt
+aɪ|doi|36,32>42,10|Giống ai tiếng Việt, nhớ trượt rõ tới i.|i...e, y, igh|m[y]=maɪ=của tôi;t[i]me=taɪm=thời gian;n[igh]t=naɪt=buổi tối;l[i]ke=laɪk=thích;b[uy]=baɪ=mua
+ɔɪ|doi|24,25>42,10|Giống oi tiếng Việt: môi tròn trước, sau đó kéo sang i.|oi, oy|b[oy]=bɔɪ=con trai;t[oy]=tɔɪ=đồ chơi;c[oi]n=kɔɪn=đồng xu;v[oi]ce=vɔɪs=giọng nói;j[oi]n=dʒɔɪn=tham gia
+oʊ|doi|24,20>13,10|Đọc ô rồi chu môi dần sang u. Đừng đứng yên ở ô. Từ điển Anh viết là /əʊ/.|o, o...e, oa, ow|g[o]=ɡoʊ=đi;h[o]me=hoʊm=nhà;b[oa]t=boʊt=con thuyền;sn[ow]=snoʊ=tuyết;ph[o]ne=foʊn=điện thoại
+aʊ|doi|36,32>14,11|Giống ao tiếng Việt, cuối âm chu môi về u.|ou, ow|n[ow]=naʊ=bây giờ;h[ou]se=haʊs=ngôi nhà;c[ow]=kaʊ=con bò;[ou]t=aʊt=ra ngoài;br[ow]n=braʊn=màu nâu
+ɜːr|r|23,13|Môi hơi tròn, đọc ơ dài và cong lưỡi lên, đầu lưỡi không chạm vào đâu.|er, ir, ur, or|h[er]=hɜːr=cô ấy;b[ir]d=bɜːrd=con chim;n[ur]se=nɜːrs=y tá;w[or]k=wɜːrk=làm việc;g[ir]l=ɡɜːrl=cô gái
+ɑːr|r|33,34>23,13|Đọc a dài rồi cong lưỡi lên.|ar, ear|c[ar]=kɑːr=ô tô;st[ar]=stɑːr=ngôi sao;p[ar]k=pɑːrk=công viên;f[ar]=fɑːr=xa;h[ear]t=hɑːrt=trái tim
+ɔːr|r|22,22>21,13|Đọc o dài, môi tròn, rồi cong lưỡi lên.|or, our, oor, ar|f[our]=fɔːr=số bốn;d[oor]=dɔːr=cái cửa;m[ore]=mɔːr=nhiều hơn;sh[or]t=ʃɔːrt=ngắn;w[ar]m=wɔːrm=ấm
+ɪr|r|38,12>23,13|Đọc i ngắn rồi cong lưỡi lên. Nghe hơi giống ia có thêm r.|ear, eer, ere|[ear]=ɪr=tai;h[ere]=hɪr=ở đây;n[ear]=nɪr=gần;b[eer]=bɪr=bia;y[ear]=jɪr=năm
+ɛr|r|38,19>23,13|Đọc e rồi cong lưỡi lên.|air, are, ear, ere|[air]=ɛr=không khí;h[air]=hɛr=tóc;ch[air]=tʃɛr=cái ghế;b[ear]=bɛr=con gấu;wh[ere]=wɛr=ở đâu
+ʊr|r|20,13>22,13|Đọc u ngắn rồi cong lưỡi lên. Âm này ít gặp, nhiều người Mỹ đọc tour thành /tɔːr/.|our, ure|t[our]=tʊr=chuyến tham quan;s[ure]=ʃʊr=chắc chắn;p[ure]=pjʊr=tinh khiết;c[ure]=kjʊr=chữa khỏi
+p|phu|0|Mím chặt hai môi rồi bật hơi mạnh ra. Để tay trước miệng phải thấy hơi. Đừng đọc thành b.|p, pp|[p]en=pɛn=cái bút;[p]ark=pɑːrk=công viên;ha[pp]y=ˈhæpi=vui;sto[p]=stɑːp=dừng lại;cu[p]=kʌp=cái cốc
+b|phu|1|Mím môi rồi mở ra như /p/, nhưng cổ họng rung và không bật hơi mạnh.|b, bb|[b]ig=bɪɡ=to;[b]ook=bʊk=quyển sách;ta[b]le=ˈteɪbəl=cái bàn;jo[b]=dʒɑːb=công việc;[b]us=bʌs=xe buýt
+t|phu|0|Đầu lưỡi chạm lợi ngay sau răng trên rồi bật hơi mạnh. Ở đầu từ nghe gần giống th tiếng Việt.|t, tt|[t]en=tɛn=số mười;[t]ea=tiː=trà;[t]ime=taɪm=thời gian;ca[t]=kæt=con mèo;nigh[t]=naɪt=buổi tối
+d|phu|1|Lưỡi đặt như /t/ nhưng cổ họng rung, gần giống đ tiếng Việt.|d, dd|[d]ay=deɪ=ngày;[d]og=dɔːɡ=con chó;mi[dd]le=ˈmɪdəl=ở giữa;be[d]=bɛd=giường;goo[d]=ɡʊd=tốt
+k|phu|0|Cuống lưỡi chạm phần mềm phía trong vòm miệng rồi bật hơi mạnh.|c, k, ck, ch|[c]at=kæt=con mèo;[k]ey=kiː=chìa khóa;ba[ck]=bæk=lưng, phía sau;s[ch]ool=skuːl=trường học;li[k]e=laɪk=thích
+ɡ|phu|1|Lưỡi đặt như /k/ nhưng cổ họng rung. Chặn hẳn hơi lại rồi mới mở ra.|g, gg|[g]o=ɡoʊ=đi;[g]irl=ɡɜːrl=cô gái;ba[g]=bæɡ=cái túi;bi[g]=bɪɡ=to;e[gg]=ɛɡ=quả trứng
+f|phu|0|Răng trên chạm nhẹ môi dưới, thổi hơi ra, giống ph tiếng Việt.|f, ff, ph, gh|[f]ive=faɪv=số năm;[f]ood=fuːd=đồ ăn;[ph]one=foʊn=điện thoại;co[ff]ee=ˈkɔːfi=cà phê;lau[gh]=læf=cười
+v|phu|1|Răng và môi như /f/ nhưng cổ họng rung. Cuối từ vẫn phải giữ rung.|v|[v]oice=vɔɪs=giọng nói;[v]ery=ˈvɛri=rất;ri[v]er=ˈrɪvər=con sông;lo[v]e=lʌv=yêu;fi[v]e=faɪv=số năm
+s|phu|0|Đầu lưỡi gần lợi trên, xì hơi ra thành tiếng gió mảnh.|s, ss, c|[s]ee=siː=nhìn thấy;[s]un=sʌn=mặt trời;cla[ss]=klæs=lớp học;ri[c]e=raɪs=cơm, gạo;bu[s]=bʌs=xe buýt
+z|phu|1|Như /s/ nhưng cổ họng rung, nghe như tiếng ong kêu.|z, s|[z]oo=zuː=sở thú;ea[s]y=ˈiːzi=dễ;bu[s]y=ˈbɪzi=bận;no[s]e=noʊz=cái mũi;i[s]=ɪz=là
+θ|phu|0|Đặt đầu lưỡi giữa hai hàm răng rồi thổi hơi ra, cổ họng không rung. Khác hẳn th tiếng Việt.|th|[th]ink=θɪŋk=nghĩ;[th]ree=θriː=số ba;[th]ank=θæŋk=cảm ơn;ba[th]=bæθ=việc tắm;mou[th]=maʊθ=cái miệng
+ð|phu|1|Lưỡi đặt giữa hai hàm răng như /θ/ nhưng cổ họng rung.|th|[th]is=ðɪs=cái này;[th]at=ðæt=cái kia;[th]ey=ðeɪ=họ;mo[th]er=ˈmʌðər=mẹ;brea[th]e=briːð=hít thở
+ʃ|phu|0|Môi tròn đưa ra trước, đẩy hơi như khi suỵt bảo ai im lặng.|sh, ti, s|[sh]e=ʃiː=cô ấy;[sh]op=ʃɑːp=cửa hàng;fi[sh]=fɪʃ=con cá;sta[ti]on=ˈsteɪʃən=nhà ga;[s]ugar=ˈʃʊɡər=đường ăn
+ʒ|phu|1|Môi và lưỡi như /ʃ/ nhưng cổ họng rung. Hiếm khi đứng đầu từ.|si, s|televi[si]on=ˈtɛləˌvɪʒən=tivi;vi[si]on=ˈvɪʒən=tầm nhìn;mea[s]ure=ˈmɛʒər=đo;u[s]ually=ˈjuːʒuəli=thường;A[si]a=ˈeɪʒə=châu Á
+h|phu|0|Mở miệng và thở nhẹ ra, giống h tiếng Việt.|h, wh|[h]at=hæt=cái mũ;[h]ome=hoʊm=nhà;[h]ouse=haʊs=ngôi nhà;[h]ead=hɛd=đầu;[wh]o=huː=ai
+tʃ|phu|0|Chặn hơi như /t/ rồi bật ngay sang /ʃ/, môi tròn. Bật hơi mạnh hơn ch tiếng Việt.|ch, tch|[ch]air=tʃɛr=cái ghế;[ch]eap=tʃiːp=rẻ;tea[ch]=tiːtʃ=dạy;lun[ch]=lʌntʃ=bữa trưa;wa[tch]=wɑːtʃ=xem, đồng hồ đeo tay
+dʒ|phu|1|Như /tʃ/ nhưng cổ họng rung.|j, g, dge|[j]ob=dʒɑːb=công việc;[j]ump=dʒʌmp=nhảy;a[ge]=eɪdʒ=tuổi;oran[ge]=ˈɔːrɪndʒ=quả cam;bri[dge]=brɪdʒ=cây cầu
+j|phu|1|Đọc như chữ i lướt thật nhanh sang âm sau. Ký hiệu là j nhưng không đọc như chữ j trong job.|y, u|[y]es=jɛs=vâng;[y]ou=juː=bạn;[y]ear=jɪr=năm;[y]oung=jʌŋ=trẻ;m[u]sic=ˈmjuːzɪk=âm nhạc
+w|phu|1|Chu môi tròn như đọc u rồi mở nhanh sang âm sau.|w, wh, u sau q|[w]e=wiː=chúng tôi;[w]ater=ˈwɔːtər=nước;[w]ork=wɜːrk=làm việc;[wh]at=wʌt=cái gì;q[u]ick=kwɪk=nhanh
+m|phu|1|Mím hai môi, cho hơi ra đường mũi. Cuối từ phải khép môi lại.|m, mm|[m]an=mæn=người đàn ông;[m]ilk=mɪlk=sữa;su[mm]er=ˈsʌmər=mùa hè;na[m]e=neɪm=tên;ti[m]e=taɪm=thời gian
+n|phu|1|Đầu lưỡi chạm lợi sau răng trên, cho hơi ra đường mũi.|n, kn|[n]ame=neɪm=tên;[n]ight=naɪt=buổi tối;[kn]ow=noʊ=biết;te[n]=tɛn=số mười;gree[n]=ɡriːn=màu xanh lá
+ŋ|phu|1|Giống ng ở cuối từ sang tiếng Việt. Không bật thêm âm g ở cuối.|ng, n trước k|so[ng]=sɔːŋ=bài hát;lo[ng]=lɔːŋ=dài;wro[ng]=rɔːŋ=sai;you[ng]=jʌŋ=trẻ;ba[n]k=bæŋk=ngân hàng
+l|phu|1|Đầu lưỡi chạm lợi sau răng trên. Cuối từ vẫn phải đưa lưỡi lên, đừng bỏ hay đổi thành n.|l, ll|[l]ike=laɪk=thích;[l]ight=laɪt=ánh sáng;he[ll]o=həˈloʊ=xin chào;schoo[l]=skuːl=trường học;mi[l]k=mɪlk=sữa
+r|phu|1|Cong lưỡi lên, không chạm vào đâu, môi hơi tròn. Không rung đầu lưỡi như r tiếng Việt.|r, rr, wr|[r]ed=rɛd=màu đỏ;[r]ain=reɪn=mưa;[wr]ong=rɔːŋ=sai;so[rr]y=ˈsɑːri=xin lỗi;ve[r]y=ˈvɛri=rất
+`;
+// 16 bài nhập môn. "#": cấp|tên|các âm dạy trong bài. "=" hướng dẫn, "e:" ví dụ|ghi chú, "p:" cặp dễ nhầm, "?" câu hỏi, "n:" câu nghe (nghe|đúng|sai|sai|vì sao), "s:" câu nói.
+const CO_BAN_TEXT = `
+#A1|Đọc tên 26 chữ cái
+=Tên chữ cái dùng khi đánh vần tên, email, mã đặt chỗ. Học theo nhóm cùng âm sẽ nhớ nhanh hơn học theo thứ tự.
+=Người Việt hay nhầm nhất ba chữ: E đọc /iː/, I đọc /aɪ/, A đọc /eɪ/.
+=Tên chữ cái khác với âm của nó trong từ. Chữ A tên là /eɪ/ nhưng trong cat đọc là /æ/.
+e:H, J, K, A|Nhóm /eɪ/: /eɪtʃ/, /dʒeɪ/, /keɪ/, /eɪ/
+e:B, C, D, E, G|Nhóm /iː/: /biː/, /siː/, /diː/, /iː/, /dʒiː/
+e:P, T, V, Z|Nhóm /iː/: /piː/, /tiː/, /viː/, /ziː/. Người Anh đọc Z là /zɛd/
+e:F, L, M, N, S, X|Nhóm /ɛ/: /ɛf/, /ɛl/, /ɛm/, /ɛn/, /ɛs/, /ɛks/
+e:Q, U, W|Nhóm /juː/: /kjuː/, /juː/, /ˈdʌbəljuː/
+e:Y, I|Nhóm /aɪ/: /waɪ/, /aɪ/
+e:O, R|Hai chữ riêng lẻ: /oʊ/, /ɑːr/
+n:E.|E|I|A|E đọc là /iː/, I đọc là /aɪ/, A đọc là /eɪ/.
+n:I.|I|E|Y|I đọc là /aɪ/. Y có thêm /w/ ở đầu: /waɪ/.
+n:A.|A|E|H|A đọc là /eɪ/. H có thêm /tʃ/ ở cuối: /eɪtʃ/.
+n:G.|G|J|Z|G đọc là /dʒiː/, J đọc là /dʒeɪ/.
+n:J.|J|G|K|J đọc là /dʒeɪ/, G đọc là /dʒiː/.
+n:P.|P|B|T|P bật hơi mạnh, không rung cổ. B rung cổ.
+n:R.|R|L|A|R đọc là /ɑːr/, L đọc là /ɛl/.
+n:W.|W|U|V|W đọc là double u: /ˈdʌbəljuː/.
+n:K, I, M.|Kim|Ken|Jim|K là /keɪ/, I là /aɪ/, M là /ɛm/.
+n:L, E, E.|Lee|Lia|Ree|L là /ɛl/, E là /iː/, đọc hai lần.
+s:How do you spell your name?|Tên bạn đánh vần thế nào?
+s:Can you spell that, please?|Bạn đánh vần giúp tôi được không?
+#A1|Cách đọc ký hiệu phiên âm
+=Tiếng Anh viết một kiểu, đọc một kiểu. Phiên âm nằm giữa hai dấu / / cho biết chính xác phải đọc thế nào.
+=Mỗi ký hiệu là một âm. Chữ ship có 4 chữ cái nhưng chỉ có 3 âm: /ʃ/, /ɪ/, /p/.
+=Dấu ː nghĩa là đọc dài: /iː/ dài hơn /ɪ/.
+=Dấu ˈ đứng ngay trước âm tiết được nhấn: đọc to hơn, dài hơn và cao hơn. Hotel /hoʊˈtɛl/ nhấn vào tel.
+=Dấu ˌ là nhấn phụ, nhẹ hơn dấu ˈ.
+e:ship|/ʃɪp/: 3 âm, đọc ngắn
+e:sheep|/ʃiːp/: 3 âm, âm giữa đọc dài
+e:table|/ˈteɪbəl/: nhấn vào âm tiết đầu
+e:hotel|/hoʊˈtɛl/: nhấn vào âm tiết sau
+e:banana|/bəˈnænə/: nhấn vào âm tiết giữa
+?Từ fish /fɪʃ/ có mấy âm?|3 âm|4 âm|2 âm|Ba âm là /f/, /ɪ/, /ʃ/. Hai chữ s và h đi với nhau tạo một âm.
+?Trong /siː/, dấu ː nghĩa là gì?|Đọc âm đó dài ra|Nhấn mạnh âm đó|Nghỉ một chút|Dấu ː báo âm đứng trước nó đọc dài.
+?Từ police /pəˈliːs/ nhấn vào âm tiết nào?|Âm tiết thứ hai|Âm tiết đầu|Cả hai như nhau|Dấu ˈ đứng trước /liːs/ nên nhấn vào đó.
+?Từ apple /ˈæpəl/ nhấn vào âm tiết nào?|Âm tiết đầu|Âm tiết thứ hai|Không nhấn chỗ nào|Dấu ˈ đứng ngay đầu nên nhấn âm tiết đầu.
+?Từ know /noʊ/ có chữ nào không được đọc?|Chữ k|Chữ n|Chữ o|Phiên âm bắt đầu bằng /n/, nên chữ k là chữ câm.
+?Phiên âm nào là của từ phone?|/foʊn/|/poʊn/|/phoʊn/|Hai chữ ph đọc thành một âm /f/.
+s:What does this word mean?|Từ này nghĩa là gì?
+s:How do you say this in English?|Cái này tiếng Anh nói thế nào?
+#A1|Nguyên âm /iː/ và /ɪ/|iː ɪ
+=Khác nhau cả về độ dài lẫn khẩu hình: /iː/ môi kéo như cười, /ɪ/ môi thả lỏng.
+p:sheep/ship|seat/sit|feel/fill|cheap/chip|eat/it
+s:Please sit here.|Mời ngồi đây.
+s:We need green tea.|Chúng tôi cần trà xanh.
+#A1|Nguyên âm /ɛ/ và /æ/|ɛ æ
+=Đặt một ngón tay dưới cằm: đọc /æ/ thì cằm hạ xuống nhiều hơn /ɛ/.
+p:bed/bad|men/man|pen/pan|said/sad|head/had
+s:The black cat is on the bed.|Con mèo đen ở trên giường.
+s:That man has ten hats.|Người đàn ông đó có mười cái mũ.
+#A1|Nguyên âm /ʌ/, /ɑː/ và /ə/|ʌ ɑː ə
+=/ʌ/ ngắn và gọn, /ɑː/ há to và dài. /ə/ chỉ xuất hiện ở âm tiết không nhấn và là âm gặp nhiều nhất trong tiếng Anh.
+p:nut/not|shut/shot|luck/lock|hut/hot|duck/dock
+s:The bus stops here.|Xe buýt dừng ở đây.
+s:My father loves his job.|Bố tôi yêu công việc của mình.
+#A1|Nguyên âm /ʊ/, /uː/ và /ɔː/|ʊ uː ɔː
+=Cả ba đều tròn môi. /ʊ/ ngắn và thả lỏng, /uː/ chu môi nhỏ và dài, /ɔː/ mở rộng và dài.
+=Hai chữ oo có lúc đọc /ʊ/ như book, có lúc đọc /uː/ như food. Gặp từ mới thì nhìn phiên âm.
+p:full/fool|pull/pool|bull/ball|took/talk|boot/bought
+s:This is a good book.|Đây là một quyển sách hay.
+s:I bought some new food.|Tôi đã mua ít đồ ăn mới.
+#A1|Nguyên âm đôi /eɪ/, /aɪ/, /ɔɪ/|eɪ aɪ ɔɪ
+=Nguyên âm đôi là hai âm trượt liền nhau, âm đầu dài và rõ, âm sau ngắn và nhẹ. Cả ba âm này đều kết thúc ở /ɪ/.
+p:day/die|late/light|main/mine|toy/tie|boy/buy
+s:They like the rain.|Họ thích mưa.
+s:My name is on the toy.|Tên tôi ở trên món đồ chơi.
+#A1|Nguyên âm đôi /oʊ/ và /aʊ/|oʊ aʊ
+=Cả hai đều kết thúc bằng môi chu lại. Khác nhau ở điểm bắt đầu: /oʊ/ từ ô, /aʊ/ từ a.
+=Hai chữ ow có lúc đọc /oʊ/ như snow, có lúc đọc /aʊ/ như now.
+p:know/now|load/loud|oat/out|coach/couch|tone/town
+s:Go home now.|Về nhà ngay đi.
+s:My phone is in the house.|Điện thoại của tôi ở trong nhà.
+#A1|Nguyên âm đi với r|ɜːr ɑːr ɔːr ɪr ɛr ʊr
+=Giọng Mỹ luôn đọc rõ r: đọc nguyên âm trước, sau đó cong lưỡi lên. Giọng Anh thường bỏ r cuối và kéo dài nguyên âm.
+p:far/four|her/hair|ear/air|bird/beard|walk/work
+s:Her car is near the park.|Xe của cô ấy ở gần công viên.
+s:Where are the four chairs?|Bốn cái ghế ở đâu?
+#A1|Phụ âm bật hơi: p b, t d, k g|p b t d k ɡ
+=Đặt tay lên cổ họng: đọc /b/, /d/, /ɡ/ thấy rung, đọc /p/, /t/, /k/ thì không.
+=Ba cặp này có khẩu hình giống nhau, chỉ khác rung cổ và độ mạnh của hơi.
+p:pie/buy|pack/back|town/down|coat/goat|cap/cab|back/bag
+s:Put the book in the bag.|Bỏ quyển sách vào túi.
+s:The dog can jump.|Con chó biết nhảy.
+#A1|Phụ âm gió: f v, s z|f v s z
+=Bốn âm này kéo dài được. Giữ hơi ở cuối từ, đừng nuốt mất: rice và rise khác nhau ở âm cuối.
+p:fan/van|safe/save|price/prize|ice/eyes|rice/rise
+s:I have five easy lessons.|Tôi có năm bài học dễ.
+s:The bus is very busy.|Xe buýt rất đông.
+#A1|Phụ âm /θ/, /ð/, /ʃ/, /ʒ/, /h/|θ ð ʃ ʒ h
+=/θ/ và /ð/ không có trong tiếng Việt. Soi gương: đọc đúng thì thấy đầu lưỡi thò ra giữa hai hàm răng.
+p:think/sink|three/tree|they/day|she/see|math/mass
+s:I think this is the shop.|Tôi nghĩ đây là cửa hàng đó.
+s:She usually has a bath at home.|Cô ấy thường tắm ở nhà.
+#A1|Phụ âm /tʃ/, /dʒ/, /j/, /w/|tʃ dʒ j w
+=/j/ và /w/ luôn lướt nhanh sang nguyên âm đứng sau. Year có /j/ ở đầu, ear thì không.
+p:cheap/jeep|choke/joke|rich/ridge|year/ear|west/vest
+s:We watch music videos at lunch.|Chúng tôi xem video ca nhạc vào bữa trưa.
+s:Yes, you can change your job.|Có, bạn có thể đổi việc.
+#A1|Phụ âm mũi và /l/, /r/|m n ŋ l r
+=/m/ khép môi, /n/ đầu lưỡi chạm lợi trên, /ŋ/ cuống lưỡi nâng lên. Cả ba cho hơi ra đường mũi.
+=/l/ có chạm lưỡi, /r/ không chạm.
+p:light/right|glass/grass|thin/thing|win/wing|some/sun
+s:I like long summer nights.|Tôi thích những đêm hè dài.
+s:Sorry, that song is wrong.|Xin lỗi, bài hát đó không đúng.
+#A1|Chữ e câm ở cuối từ
+=Nhiều từ có dạng nguyên âm, phụ âm, rồi e. Chữ e cuối không đọc, nhưng làm nguyên âm phía trước đọc giống tên chữ cái của nó.
+=a thành /eɪ/, i thành /aɪ/, o thành /oʊ/, u thành /juː/ hoặc /uː/.
+=Vài từ hay gặp không theo quy tắc: have /hæv/, give /ɡɪv/, love /lʌv/, come /kʌm/.
+e:cap, cape|/kæp/, /keɪp/
+e:pin, pine|/pɪn/, /paɪn/
+e:hop, hope|/hɑːp/, /hoʊp/
+e:cut, cute|/kʌt/, /kjuːt/
+p:cap/cape|hat/hate|bit/bite|pin/pine|hop/hope|cut/cute
+?Hat đọc /hæt/. Vậy hate đọc thế nào?|/heɪt/|/hæt/|/ˈhæti/|Chữ e câm làm a đọc thành /eɪ/.
+?Từ nào KHÔNG theo quy tắc e câm?|give|five|time|Give đọc /ɡɪv/, còn five /faɪv/ và time /taɪm/ theo đúng quy tắc.
+?Chữ e cuối trong home đọc thế nào?|Không đọc|Đọc là ê|Đọc là /ə/|Home đọc /hoʊm/, chữ e là chữ câm.
+s:I hope you like the cake.|Tôi hy vọng bạn thích cái bánh.
+s:It is time to go home.|Đến giờ về nhà rồi.
+#A1|Ghép âm thành từ
+=Gặp từ mới thì làm ba bước: đọc từng âm trong phiên âm, ghép lại từ trái sang phải, rồi đọc nhanh dần cho liền.
+=Từ dài thì chia theo âm tiết, tìm dấu ˈ và nhấn vào đó. Các âm tiết còn lại đọc nhẹ.
+=Luôn đọc đủ âm cuối. Đừng chèn thêm ơ sau phụ âm: milk là một âm tiết, không phải miu-cờ.
+e:milk|/m/ + /ɪ/ + /l/ + /k/
+e:green|/ɡ/ + /r/ + /iː/ + /n/
+e:lunch|/l/ + /ʌ/ + /n/ + /tʃ/
+e:water|/ˈwɔː/ + /tər/, nhấn âm tiết đầu
+?/k/ + /æ/ + /t/ ghép thành từ nào?|cat|cut|cot|Có /æ/ nên là cat /kæt/. Cut là /kʌt/.
+?/ʃ/ + /iː/ + /p/ ghép thành từ nào?|sheep|ship|cheap|/iː/ đọc dài nên là sheep. Ship là /ʃɪp/.
+?/f/ + /oʊ/ + /n/ ghép thành từ nào?|phone|fun|phoned|Phone đọc /foʊn/, hai chữ ph thành /f/, chữ e cuối câm.
+?/n/ + /aɪ/ + /t/ ghép thành từ nào?|night|net|neat|Night đọc /naɪt/, hai chữ gh câm.
+?/θ/ + /r/ + /iː/ ghép thành từ nào?|three|tree|free|Có /θ/ ở đầu nên là three.
+?/dʒ/ + /ɑː/ + /b/ ghép thành từ nào?|job|jab|cob|Job đọc /dʒɑːb/ theo giọng Mỹ.
+?/w/ + /ɜːr/ + /k/ ghép thành từ nào?|work|walk|woke|Work đọc /wɜːrk/, walk đọc /wɔːk/.
+?/s/ + /k/ + /uː/ + /l/ ghép thành từ nào?|school|skill|scale|School đọc /skuːl/, hai chữ ch thành /k/.
+s:I drink milk at school.|Tôi uống sữa ở trường.
+s:Lunch is at twelve.|Bữa trưa lúc mười hai giờ.
+`;
+
 // BÀI ĐỌC có sẵn (tự viết). Bài mới do gia sư AI lấy từ tin trên mạng được lưu riêng.
 const READINGS = [
   { id: 'r1', level: 'A1', title: 'A Quiet Morning', body: `Lan gets up at six every morning. She opens the window and makes a cup of tea. The street is still quiet, and the air is cool.\n\nShe reads a book for twenty minutes. She does not look at her phone. After that, she eats breakfast with her mother. They usually have noodles or bread and eggs.\n\nAt seven thirty, Lan goes to work by bus. She feels calm and ready for the day. "My morning is short," she says, "but it belongs to me."`,

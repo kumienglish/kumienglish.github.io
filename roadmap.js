@@ -2,14 +2,14 @@
 // bai-moi.py cũng đọc file này để biết chủ đề của bài mỗi ngày.
 const ROADMAP_TEXT = `
 #A1|Chặng 1: Nền tảng|500|Tự giới thiệu, hỏi đáp chuyện hằng ngày, gọi món, hỏi đường bằng câu ngắn.
-Giới thiệu bản thân|Nói tên, quê, công việc và hỏi lại người khác|v:Chào hỏi và bản thân;t:Làm quen;g:Động từ to be
-Gia đình và bạn bè|Kể về người thân trong 5 câu|v:Gia đình và bạn bè;g:This, that, my, your;s:Âm cuối: đừng nuốt
-Một ngày của tôi|Kể thói quen từ sáng đến tối|v:Động từ mỗi ngày 1;g:Hiện tại đơn
-Giờ giấc và lịch hẹn|Hỏi giờ, hẹn ngày, nói lịch trong tuần|v:Thời gian;v:Số đếm và đơn vị;g:Giới từ in, on, at;s:Đuôi s, es
-Hỏi thăm và tả đơn giản|Mở đầu câu chuyện và đáp lại lời hỏi thăm|v:Tính từ cơ bản;t:Hỏi thăm nhau;g:Câu hỏi What, Where, When, How
-Ăn uống|Gọi đồ ăn, đồ uống và nói món mình thích|v:Đồ ăn thức uống;t:Gọi đồ uống;g:Đếm được và không đếm được
-Nhà cửa|Tả nơi mình ở và chỉ đồ đạc ở đâu|v:Nhà cửa;g:There is, there are;g:Mạo từ a, an, the
-Đang làm gì đó|Nói việc đang diễn ra và nhờ người khác chờ|v:Động từ mỗi ngày 2;g:Hiện tại tiếp diễn
+Giới thiệu bản thân|Nói tên, quê, công việc và hỏi lại người khác|s:Đọc tên 26 chữ cái;s:Cách đọc ký hiệu phiên âm;v:Chào hỏi và bản thân;t:Làm quen;g:Động từ to be
+Gia đình và bạn bè|Kể về người thân trong 5 câu|s:Nguyên âm /iː/ và /ɪ/;s:Nguyên âm /ɛ/ và /æ/;v:Gia đình và bạn bè;g:This, that, my, your;s:Âm cuối: đừng nuốt
+Một ngày của tôi|Kể thói quen từ sáng đến tối|s:Nguyên âm /ʌ/, /ɑː/ và /ə/;s:Nguyên âm /ʊ/, /uː/ và /ɔː/;v:Động từ mỗi ngày 1;g:Hiện tại đơn
+Giờ giấc và lịch hẹn|Hỏi giờ, hẹn ngày, nói lịch trong tuần|s:Nguyên âm đôi /eɪ/, /aɪ/, /ɔɪ/;s:Nguyên âm đôi /oʊ/ và /aʊ/;v:Thời gian;v:Số đếm và đơn vị;g:Giới từ in, on, at;s:Đuôi s, es
+Hỏi thăm và tả đơn giản|Mở đầu câu chuyện và đáp lại lời hỏi thăm|s:Nguyên âm đi với r;s:Phụ âm bật hơi: p b, t d, k g;v:Tính từ cơ bản;t:Hỏi thăm nhau;g:Câu hỏi What, Where, When, How
+Ăn uống|Gọi đồ ăn, đồ uống và nói món mình thích|s:Phụ âm gió: f v, s z;s:Phụ âm /θ/, /ð/, /ʃ/, /ʒ/, /h/;v:Đồ ăn thức uống;t:Gọi đồ uống;g:Đếm được và không đếm được
+Nhà cửa|Tả nơi mình ở và chỉ đồ đạc ở đâu|s:Phụ âm /tʃ/, /dʒ/, /j/, /w/;s:Phụ âm mũi và /l/, /r/;v:Nhà cửa;g:There is, there are;g:Mạo từ a, an, the
+Đang làm gì đó|Nói việc đang diễn ra và nhờ người khác chờ|s:Chữ e câm ở cuối từ;s:Ghép âm thành từ;v:Động từ mỗi ngày 2;g:Hiện tại tiếp diễn
 Thời tiết và cuối tuần|Tán gẫu về thời tiết và dự định cuối tuần|v:Thời tiết;s:TH trong think và this
 Đi lại|Hỏi đường, đi xe, nói mất bao lâu|v:Đi lại;t:Hỏi đường
 Mua sắm|Hỏi giá, hỏi cỡ, nói màu mình muốn|v:Quần áo và mua sắm;s:I ngắn và I dài
